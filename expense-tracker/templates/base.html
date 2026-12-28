@@ -19,6 +19,7 @@
                 <span class="brand-name">Spendly</span>
             </a>
             <div class="nav-links">
+                <button id="theme-toggle" class="nav-link theme-toggle" aria-label="Toggle dark mode">🌙</button>
                 <a href="{{ url_for('login') }}">Sign in</a>
                 <a href="{{ url_for('register') }}" class="nav-cta">Get started</a>
             </div>
@@ -36,8 +37,8 @@
             <p class="footer-copy">Track every rupee. Own your finances.</p>
 
             <div class="footer-links">
-                <a href="#" class="footer-link">Terms & Conditions</a>
-                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="{{ url_for('terms') }}" class="footer-link">Terms & Conditions</a>
+                <a href="{{ url_for('privacy') }}" class="footer-link">Privacy Policy</a>
             </div>
         </div>
     </footer>

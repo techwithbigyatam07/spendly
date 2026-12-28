@@ -528,6 +528,95 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ------------------------------------------------------------------ */
+/* Policy pages — wider document-style layout                          */
+/* ------------------------------------------------------------------ */
+
+.policy-page .auth-section {
+    align-items: flex-start;
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+    min-height: auto;
+}
+
+.policy-page .auth-container {
+    max-width: 1050px;
+    width: 90%;
+}
+
+.policy-page .auth-card {
+    max-width: none;
+    width: 100%;
+    padding: 3rem 3.5rem;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.policy-page .auth-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.policy-page .auth-subtitle {
+    color: var(--ink-muted);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.policy-page h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+}
+
+.policy-page h2:first-of-type {
+    margin-top: 0;
+}
+
+.policy-page p {
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+    font-size: 0.975rem;
+}
+
+.policy-page ul {
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin: 0 0 1.5rem 1.5rem;
+    padding-left: 0.5rem;
+}
+
+.policy-page ul li {
+    margin-bottom: 0.5rem;
+    font-size: 0.975rem;
+}
+
+.policy-page strong {
+    color: var(--ink);
+}
+
+@media (max-width: 768px) {
+    .policy-page .auth-card {
+        padding: 2rem 1.5rem;
+        width: 92%;
+    }
+    .policy-page .auth-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .policy-page .auth-card {
+        width: 94%;
+        padding: 1.75rem 1.25rem;
+    }
+}
+
+/* ------------------------------------------------------------------ */
 /* Responsive                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -547,4 +636,196 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 600px) {
     .nav-links a:not(.nav-cta) { display: none; }
     .hero { padding: 3rem 1rem 2rem; }
+}
+
+[data-theme="dark"] {
+    --ink: #ffffff;
+    --ink-soft: #e5e5e5;
+    --ink-muted: #a3a3a3;
+    --ink-faint: #737373;
+    --paper: #0a0a0a;
+    --paper-warm: #121212;
+    --paper-card: #171717;
+    --accent: #1a472a;
+    --accent-light: #2a4b36;
+    --accent-2: #c17f24;
+    --accent-2-light: #2d2418;
+    --danger: #ff6b6b;
+    --danger-light: #3a2525;
+    --border: #2a2a2a;
+    --border-soft: #3a3a3a;
+}
+
+[data-theme="dark"] .navbar {
+    background: var(--paper);
+    border-bottom-color: var(--border);
+}
+
+[data-theme="dark"] .nav-links a {
+    color: var(--ink-muted);
+}
+
+[data-theme="dark"] .nav-links a:hover {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .theme-toggle {
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.2rem;
+}
+
+[data-theme="dark"] .main-content {
+    background: transparent;
+}
+
+[data-theme="dark"] .mock-card {
+    background: var(--paper-card);
+    border-color: var(--border);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+[data-theme="dark"] .mock-card-header {
+    border-bottom-color: var(--border-soft);
+}
+
+[data-theme="dark"] .mock-total {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .mock-label {
+    color: var(--ink-muted);
+}
+
+[data-theme="dark"] .mock-amt {
+    color: var(--ink-muted);
+}
+
+[data-theme="dark"] .mock-bar-track {
+    background: var(--border-soft);
+}
+
+[data-theme="dark"] .features {
+    background: var(--paper-warm);
+    border-top-color: var(--border);
+    border-bottom-color: var(--border);
+}
+
+[data-theme="dark"] .feature-card {
+    background: var(--paper-card);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .feature-icon {
+    color: var(--accent);
+}
+
+[data-theme="dark"] .feature-title {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .feature-body {
+    color: var(--ink-muted);
+}
+
+[data-theme="dark"] .cta-title {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .cta-body {
+    color: var(--ink-muted);
+}
+
+[data-theme="dark"] .auth-section {
+    background: transparent;
+}
+
+[data-theme="dark"] .auth-card {
+    background: var(--paper-card);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .auth-title {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .auth-subtitle {
+    color: var(--ink-muted);
+}
+
+[data-theme="dark"] .auth-error {
+    background: var(--danger-light);
+    color: var(--danger);
+    border-color: #3a2525;
+}
+
+[data-theme="dark"] .form-input {
+    background: var(--paper-card);
+    border-color: var(--border);
+    color: var(--ink);
+}
+
+[data-theme="dark"] .form-input::placeholder {
+    color: var(--ink-faint);
+}
+
+[data-theme="dark"] .form-group label {
+    color: var(--ink-muted);
+}
+
+[data-theme="dark"] .btn-submit {
+    background: var(--accent);
+    color: var(--paper);
+}
+
+[data-theme="dark"] .btn-submit:hover {
+    background: var(--accent-light);
+}
+
+[data-theme="dark"] .footer {
+    background: var(--paper);
+    color: var(--ink);
+    border-top-color: var(--border);
+}
+
+[data-theme="dark"] .footer .brand-icon {
+    color: var(--accent-2);
+}
+
+[data-theme="dark"] .footer-copy {
+    color: var(--ink-faint);
+}
+
+[data-theme="dark"] .footer-link {
+    color: var(--ink-muted);
+}
+
+[data-theme="dark"] .footer-link:hover {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .btn-ghost {
+    color: var(--ink-muted);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .btn-ghost:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+[data-theme="dark"] .hero-title em {
+    color: var(--accent-2);
+}
+
+[data-theme="dark"] .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+    background: var(--accent-light);
 }
