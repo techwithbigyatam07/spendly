@@ -13,6 +13,46 @@ def get_db():
     return conn
 
 
+def create_user(name, email, password_hash):
+    """Create a new user and return their user dict, or None if email exists."""
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT id FROM users WHERE email = ?", (email,))
+    if cur.fetchone() is not None:
+        conn.close()
+        return None
+    cur.execute(
+        "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
+        (name, email, password_hash),
+    )
+    conn.commit()
+    user_id = cur.lastrowid
+    cur.execute("SELECT id, name, email, password FROM users WHERE id = ?", (user_id,))
+    user = cur.fetchone()
+    conn.close()
+    return dict(user) if user else None
+
+
+def get_user_by_email(email):
+    """Return a user dict by email, or None if not found."""
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT id, name, email, password FROM users WHERE email = ?", (email,))
+    row = cur.fetchone()
+    conn.close()
+    return dict(row) if row else None
+
+
+def get_user_by_id(user_id):
+    """Return a user dict by id, or None if not found."""
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("SELECT id, name, email, password FROM users WHERE id = ?", (user_id,))
+    row = cur.fetchone()
+    conn.close()
+    return dict(row) if row else None
+
+
 def init_db():
     """Create all tables using CREATE TABLE IF NOT EXISTS."""
     conn = get_db()
